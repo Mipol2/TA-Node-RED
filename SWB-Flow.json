@@ -1,0 +1,588 @@
+[
+  {
+    "id": "dfca104238709367",
+    "type": "tab",
+    "label": "MQTT to Supabase Flow",
+    "disabled": false,
+    "info": "Flow untuk menerima data MQTT dari sensor IoT dan menyimpan ke database Supabase",
+    "env": []
+  },
+  {
+    "id": "77c575c51a3fb672",
+    "type": "mqtt in",
+    "z": "dfca104238709367",
+    "name": "Sensor 01",
+    "topic": "wp2/basic_01",
+    "qos": "2",
+    "datatype": "auto-detect",
+    "broker": "b47df0da81a23550",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 120,
+    "y": 140,
+    "wires": [["c0b20754264830c6"]]
+  },
+  {
+    "id": "89e14213f65bbcd3",
+    "type": "mqtt in",
+    "z": "dfca104238709367",
+    "name": "Sensor 02",
+    "topic": "wp2/basic_02",
+    "qos": "2",
+    "datatype": "auto-detect",
+    "broker": "b47df0da81a23550",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 120,
+    "y": 200,
+    "wires": [["9c138f057ff10b9e"]]
+  },
+  {
+    "id": "f9fccf389179767a",
+    "type": "mqtt in",
+    "z": "dfca104238709367",
+    "name": "Sensor 03",
+    "topic": "wp2/basic_03",
+    "qos": "2",
+    "datatype": "auto-detect",
+    "broker": "b47df0da81a23550",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 120,
+    "y": 260,
+    "wires": [["b0ece3d6f88c090e"]]
+  },
+  {
+    "id": "c0b20754264830c6",
+    "type": "json",
+    "z": "dfca104238709367",
+    "name": "Parse JSON 01",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 320,
+    "y": 140,
+    "wires": [["2acb2de1721092d4", "6ad26d523b3da232"]]
+  },
+  {
+    "id": "9c138f057ff10b9e",
+    "type": "json",
+    "z": "dfca104238709367",
+    "name": "Parse JSON 02",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 320,
+    "y": 200,
+    "wires": [["ba60bc4dda803a8d", "c3126f8090d609ec"]]
+  },
+  {
+    "id": "b0ece3d6f88c090e",
+    "type": "json",
+    "z": "dfca104238709367",
+    "name": "Parse JSON 03",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 320,
+    "y": 260,
+    "wires": [["746e27fd85a296f2", "80168057b8d99657"]]
+  },
+  {
+    "id": "2acb2de1721092d4",
+    "type": "function",
+    "z": "dfca104238709367",
+    "name": "Process Data 01",
+    "func": "// Extract data dari MQTT payload\nvar data = msg.payload;\n\n// Tambah timestamp dan sensor info\nvar processedData = {\n    sensor_id: data.sensor_id || \"1\",\n    tegangan: data.tegangan,\n    arus: data.arus,\n    daya: data.daya,\n    batt_percent: data.battPercent,\n    ina219_avail: data.ina219_avail,\n    capacity: data.capacity,\n    distance: data.dist,\n    volume: data.vol,\n    vl53l0x_avail: data.vl53l0x_avail,\n    event: data.event,\n    timestamp: new Date().toISOString(),\n    device_topic: \"wp2/basic_01\"\n};\n\n// Set payload untuk Supabase\nmsg.payload = processedData;\nmsg.tableName = \"sensor_data\"; // Nama tabel di Supabase\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 540,
+    "y": 140,
+    "wires": [["37b04c1de1b43165"]]
+  },
+  {
+    "id": "ba60bc4dda803a8d",
+    "type": "function",
+    "z": "dfca104238709367",
+    "name": "Process Data 02",
+    "func": "// Extract data dari MQTT payload\nvar data = msg.payload;\n\n// Tambah timestamp dan sensor info\nvar processedData = {\n    sensor_id: data.sensor_id || \"2\",\n    tegangan: data.tegangan,\n    arus: data.arus,\n    daya: data.daya,\n    batt_percent: data.battPercent,\n    ina219_avail: data.ina219_avail,\n    capacity: data.capacity,\n    distance: data.dist,\n    volume: data.vol,\n    vl53l0x_avail: data.vl53l0x_avail,\n    event: data.event,\n    timestamp: new Date().toISOString(),\n    device_topic: \"wp2/basic_02\"\n};\n\n// Set payload untuk Supabase\nmsg.payload = processedData;\nmsg.tableName = \"sensor_data\";\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 540,
+    "y": 200,
+    "wires": [["b7d5882e9709e0ea"]]
+  },
+  {
+    "id": "746e27fd85a296f2",
+    "type": "function",
+    "z": "dfca104238709367",
+    "name": "Process Data 03",
+    "func": "// Extract data dari MQTT payload\nvar data = msg.payload;\n\n// Tambah timestamp dan sensor info\nvar processedData = {\n    sensor_id: data.sensor_id || \"3\",\n    tegangan: data.tegangan,\n    arus: data.arus,\n    daya: data.daya,\n    batt_percent: data.battPercent,\n    ina219_avail: data.ina219_avail,\n    capacity: data.capacity,\n    distance: data.dist,\n    volume: data.vol,\n    vl53l0x_avail: data.vl53l0x_avail,\n    event: data.event,\n    timestamp: new Date().toISOString(),\n    device_topic: \"wp2/basic_03\"\n};\n\n// Set payload untuk Supabase\nmsg.payload = processedData;\nmsg.tableName = \"sensor_data\";\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 540,
+    "y": 260,
+    "wires": [["3f689fb9087d45ce"]]
+  },
+  {
+    "id": "6ad26d523b3da232",
+    "type": "debug",
+    "z": "dfca104238709367",
+    "name": "Raw Data 01",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 530,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "c3126f8090d609ec",
+    "type": "debug",
+    "z": "dfca104238709367",
+    "name": "Raw Data 02",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 530,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "80168057b8d99657",
+    "type": "debug",
+    "z": "dfca104238709367",
+    "name": "Raw Data 03",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 530,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "8037d3b94ed67ba6",
+    "type": "inject",
+    "z": "dfca104238709367",
+    "name": "Test Sensor 01",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "wp2/basic_01",
+    "payload": "{\"sensor_id\":\"1\",\"tegangan\":7.25,\"arus\":112.3,\"daya\":814.5,\"battPercent\":78.5,\"ina219_avail\":true,\"capacity\":82,\"dist\":3,\"vol\":126,\"vl53l0x_avail\":1,\"event\":\"DataUpdate\"}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 40,
+    "wires": [["c0b20754264830c6"]]
+  },
+  {
+    "id": "f5e41c3211edfcf1",
+    "type": "inject",
+    "z": "dfca104238709367",
+    "name": "Test Sensor 02",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "wp2/basic_02",
+    "payload": "{\"sensor_id\":\"2\",\"tegangan\":7.85,\"arus\":125.5,\"daya\":987.3,\"battPercent\":85.2,\"ina219_avail\":true,\"capacity\":75,\"dist\":2,\"vol\":84,\"vl53l0x_avail\":1,\"event\":\"DataUpdate\"}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 80,
+    "wires": [["9c138f057ff10b9e"]]
+  },
+  {
+    "id": "eaec8260a736bd6c",
+    "type": "inject",
+    "z": "dfca104238709367",
+    "name": "Test Sensor 03",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "wp2/basic_03",
+    "payload": "{\"sensor_id\":\"3\",\"tegangan\":6.95,\"arus\":98.7,\"daya\":686.2,\"battPercent\":72.1,\"ina219_avail\":true,\"capacity\":88,\"dist\":1,\"vol\":63,\"vl53l0x_avail\":1,\"event\":\"DataUpdate\"}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 120,
+    "wires": [["b0ece3d6f88c090e"]]
+  },
+  {
+    "id": "2a221feff4e2d677",
+    "type": "inject",
+    "z": "dfca104238709367",
+    "name": "Test Low Battery",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "wp2/basic_02",
+    "payload": "{\"sensor_id\":\"2\",\"tegangan\":5.2,\"arus\":45.3,\"daya\":235.6,\"battPercent\":15.8,\"ina219_avail\":true,\"capacity\":75,\"dist\":2,\"vol\":84,\"vl53l0x_avail\":1,\"event\":\"LowBattery\"}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 340,
+    "wires": [["9c138f057ff10b9e"]]
+  },
+  {
+    "id": "33f7c5aa844bfacd",
+    "type": "inject",
+    "z": "dfca104238709367",
+    "name": "Test Sensor Error",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "wp2/basic_02",
+    "payload": "{\"sensor_id\":\"2\",\"tegangan\":999.0,\"arus\":999.0,\"daya\":999.0,\"battPercent\":999.0,\"ina219_avail\":false,\"capacity\":0,\"dist\":0,\"vol\":0,\"vl53l0x_avail\":0,\"event\":\"SensorError\"}",
+    "payloadType": "json",
+    "x": 140,
+    "y": 380,
+    "wires": [["9c138f057ff10b9e"]]
+  },
+  {
+    "id": "ad78d53b47bbd925",
+    "type": "inject",
+    "z": "dfca104238709367",
+    "name": "Test Tank Full",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "wp2/basic_02",
+    "payload": "{\"sensor_id\":\"2\",\"tegangan\":8.1,\"arus\":135.2,\"daya\":1095.1,\"battPercent\":95.7,\"ina219_avail\":true,\"capacity\":100,\"dist\":0,\"vol\":0,\"vl53l0x_avail\":1,\"event\":\"TankFull\"}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 420,
+    "wires": [["9c138f057ff10b9e"]]
+  },
+  {
+    "id": "7cbab763b0952888",
+    "type": "inject",
+    "z": "dfca104238709367",
+    "name": "Test Tank Empty",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "wp2/basic_02",
+    "payload": "{\"sensor_id\":\"2\",\"tegangan\":7.6,\"arus\":118.9,\"daya\":903.6,\"battPercent\":82.3,\"ina219_avail\":true,\"capacity\":5,\"dist\":9,\"vol\":378,\"vl53l0x_avail\":1,\"event\":\"TankEmpty\"}",
+    "payloadType": "json",
+    "x": 140,
+    "y": 460,
+    "wires": [["9c138f057ff10b9e"]]
+  },
+  {
+    "id": "b7d5882e9709e0ea",
+    "type": "http request",
+    "z": "dfca104238709367",
+    "name": "Insert to Supabase 02",
+    "method": "POST",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "https://ushgpwtzqiwnnwgekrji.supabase.co/rest/v1/sensor_data",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [
+      {
+        "keyType": "other",
+        "keyValue": "apikey",
+        "valueType": "other",
+        "valueValue": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVzaGdwd3R6cWl3bm53Z2VrcmppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIwMzkyMDQsImV4cCI6MjA2NzYxNTIwNH0.zx8IzbrnMUh6_YkWvxcgMGum4QD8c0YX4S08LgBUTNA"
+      },
+      {
+        "keyType": "other",
+        "keyValue": "Authorization",
+        "valueType": "other",
+        "valueValue": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVzaGdwd3R6cWl3bm53Z2VrcmppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIwMzkyMDQsImV4cCI6MjA2NzYxNTIwNH0.zx8IzbrnMUh6_YkWvxcgMGum4QD8c0YX4S08LgBUTNA"
+      },
+      {
+        "keyType": "other",
+        "keyValue": "Content-Type",
+        "valueType": "other",
+        "valueValue": "application/json"
+      },
+      {
+        "keyType": "other",
+        "keyValue": "Prefer",
+        "valueType": "other",
+        "valueValue": "return=representation"
+      }
+    ],
+    "x": 860,
+    "y": 260,
+    "wires": [["6334f85c7fda4e2d"]]
+  },
+  {
+    "id": "3f689fb9087d45ce",
+    "type": "http request",
+    "z": "dfca104238709367",
+    "name": "Insert to Supabase 03",
+    "method": "POST",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "https://ushgpwtzqiwnnwgekrji.supabase.co/rest/v1/sensor_data",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [
+      {
+        "keyType": "other",
+        "keyValue": "apikey",
+        "valueType": "other",
+        "valueValue": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVzaGdwd3R6cWl3bm53Z2VrcmppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIwMzkyMDQsImV4cCI6MjA2NzYxNTIwNH0.zx8IzbrnMUh6_YkWvxcgMGum4QD8c0YX4S08LgBUTNA"
+      },
+      {
+        "keyType": "other",
+        "keyValue": "Authorization",
+        "valueType": "other",
+        "valueValue": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVzaGdwd3R6cWl3bm53Z2VrcmppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIwMzkyMDQsImV4cCI6MjA2NzYxNTIwNH0.zx8IzbrnMUh6_YkWvxcgMGum4QD8c0YX4S08LgBUTNA"
+      },
+      {
+        "keyType": "other",
+        "keyValue": "Content-Type",
+        "valueType": "other",
+        "valueValue": "application/json"
+      },
+      {
+        "keyType": "other",
+        "keyValue": "Prefer",
+        "valueType": "other",
+        "valueValue": "return=representation"
+      }
+    ],
+    "x": 860,
+    "y": 320,
+    "wires": [["158bd977fde9d029"]]
+  },
+  {
+    "id": "a1da7fb3050ca751",
+    "type": "debug",
+    "z": "dfca104238709367",
+    "name": "DB Response 01",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1100,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "6334f85c7fda4e2d",
+    "type": "debug",
+    "z": "dfca104238709367",
+    "name": "DB Response 02",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1100,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "158bd977fde9d029",
+    "type": "debug",
+    "z": "dfca104238709367",
+    "name": "DB Response 03",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1100,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "37b04c1de1b43165",
+    "type": "http request",
+    "z": "dfca104238709367",
+    "name": "Insert to Supabase 01",
+    "method": "POST",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "https://ushgpwtzqiwnnwgekrji.supabase.co/rest/v1/sensor_data",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [
+      {
+        "keyType": "other",
+        "keyValue": "apikey",
+        "valueType": "other",
+        "valueValue": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVzaGdwd3R6cWl3bm53Z2VrcmppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIwMzkyMDQsImV4cCI6MjA2NzYxNTIwNH0.zx8IzbrnMUh6_YkWvxcgMGum4QD8c0YX4S08LgBUTNA"
+      },
+      {
+        "keyType": "other",
+        "keyValue": "Authorization",
+        "valueType": "other",
+        "valueValue": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVzaGdwd3R6cWl3bm53Z2VrcmppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIwMzkyMDQsImV4cCI6MjA2NzYxNTIwNH0.zx8IzbrnMUh6_YkWvxcgMGum4QD8c0YX4S08LgBUTNA"
+      },
+      {
+        "keyType": "other",
+        "keyValue": "Content-Type",
+        "valueType": "other",
+        "valueValue": "application/json"
+      },
+      {
+        "keyType": "other",
+        "keyValue": "Prefer",
+        "valueType": "other",
+        "valueValue": "return=representation"
+      }
+    ],
+    "x": 860,
+    "y": 200,
+    "wires": [["a1da7fb3050ca751"]]
+  },
+  {
+    "id": "b47df0da81a23550",
+    "type": "mqtt-broker",
+    "name": "",
+    "broker": "38.47.176.109",
+    "port": 1883,
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  }
+]
